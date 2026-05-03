@@ -1,0 +1,19 @@
+<section class="section" id="projects">
+  <div class="container reveal">
+    <h2>Projects</h2>
+    <p class="section-copy">Selected work crafted with premium UX and scalable engineering foundations.</p>
+
+    <div class="project-grid">
+      @for (project of projects; track project.title) {
+        <article class="project-card" (mousemove)="tiltCard($event)" (mouseleave)="resetTilt($event)">
+          <div class="project-image"></div>
+          <div class="project-body">
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.text }}</p>
+          </div>
+          <div class="project-overlay">View Project</div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

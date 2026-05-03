@@ -1,0 +1,63 @@
+.project-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.16s linear, border-color 0.2s ease;
+}
+
+.project-card:hover {
+  border-color: rgba(188, 173, 255, 0.8);
+}
+
+.project-image {
+  height: 10rem;
+  background: linear-gradient(140deg, rgba(151, 135, 243, 0.8), rgba(45, 39, 75, 0.4));
+}
+
+.project-body {
+  padding: 1rem;
+  text-align: left;
+}
+
+.project-body p {
+  color: #e7ddff;
+}
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  opacity: 0;
+  background: rgba(11, 9, 22, 0.62);
+  transition: opacity 0.22s ease;
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+@media (max-width: 992px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .project-grid { grid-template-columns: 1fr; }
+}

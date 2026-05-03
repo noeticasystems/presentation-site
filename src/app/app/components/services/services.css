@@ -1,0 +1,103 @@
+.services-wrap {
+  position: relative;
+}
+
+.service-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.service-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 1.2rem;
+  padding: 1.2rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0);
+  transition: transform 0.16s linear, border-color 0.2s ease;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  border-color: rgba(188, 173, 255, 0.8);
+}
+
+.service-icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.7rem;
+  color: #f8f4ff;
+  background: rgba(151, 135, 243, 0.26);
+  border: 1px solid rgba(248, 244, 255, 0.24);
+}
+
+.service-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.service-card h3 {
+  margin: 0.75rem 0;
+}
+
+.service-card p {
+  color: #e7ddff;
+}
+
+.services-circle {
+  position: absolute;
+  width: min(70vw, 50rem);
+  aspect-ratio: 1;
+  left: -30%;
+  top: 10%;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, rgba(217, 207, 255, 0.56), rgba(142, 124, 236, 0.26) 48%, rgba(72, 60, 138, 0.08) 75%);
+  filter: blur(26px);
+  opacity: 0.74;
+  animation: circle-float 12s ease-in-out infinite alternate;
+}
+
+@keyframes circle-float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.62;
+  }
+  100% {
+    transform: translateY(-30px) scale(1.1);
+    opacity: 0.88;
+  }
+}
+
+@media (max-width: 992px) {
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .services-circle {
+    width: 92vw;
+    left: -34%;
+    top: 2%;
+  }
+}
+
+@media (max-width: 640px) {
+  .service-grid { grid-template-columns: 1fr; }
+
+  .services-circle {
+    width: 100vw;
+    left: -42%;
+    top: 0;
+    filter: blur(20px);
+  }
+}

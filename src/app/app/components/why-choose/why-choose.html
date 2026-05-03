@@ -1,0 +1,18 @@
+<section class="section" aria-label="Why choose us">
+  <div class="container reveal">
+    <h2>Why Choose Us</h2>
+    <div class="choose-grid">
+      @for (point of points; track point.title) {
+        <article class="choose-card" (mousemove)="tiltCard($event)" (mouseleave)="resetTilt($event)">
+          <span class="choose-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="why choose us icon">
+              <path [attr.d]="point.icon"></path>
+            </svg>
+          </span>
+          <h3>{{ point.title }}</h3>
+          <p>{{ point.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(8, 6, 18, 0.8);
+}
+
+.footer-inner {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.socials {
+  display: flex;
+  gap: 1rem;
+}
+
+.socials a {
+  color: #ddd2f5;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}

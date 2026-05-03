@@ -1,0 +1,22 @@
+<section class="section" id="services">
+  <div class="container reveal services-wrap">
+    <h2>Services</h2>
+    <p class="section-copy">Precision engineering services designed for modern digital growth.</p>
+
+    <div class="service-grid">
+      @for (service of services; track service.title) {
+        <article class="service-card" (mousemove)="tiltCard($event)" (mouseleave)="resetTilt($event)">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="service icon">
+              <path [attr.d]="service.icon"></path>
+            </svg>
+          </span>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.text }}</p>
+        </article>
+      }
+    </div>
+
+    <div class="services-circle" aria-hidden="true"></div>
+  </div>
+</section>

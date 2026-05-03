@@ -1,0 +1,16 @@
+<header class="navbar" [class.navbar--hidden]="isHidden" id="top">
+  <nav class="nav-wrap">
+    <button class="menu-btn" (click)="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <a class="logo" href="#top" (click)="scrollTop($event)">Noetica</a>
+
+    <ul class="nav-links" [class.nav-links--open]="isMenuOpen">
+      <li><a href="#services" (click)="scrollToSection($event, 'services')">Services</a></li>
+      <li><a href="#about" (click)="scrollToSection($event, 'about')">About</a></li>
+      <li><a href="#projects" (click)="scrollToSection($event, 'projects')">Projects</a></li>
+      <li><a href="#contact" (click)="scrollToSection($event, 'contact')">Contact</a></li>
+    </ul>
+  </nav>
+</header>

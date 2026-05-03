@@ -1,0 +1,25 @@
+<div class="intro" [class.intro--done]="introDone()" aria-hidden="true">
+  <div class="intro-logo">Noetica</div>
+</div>
+
+<div class="site-shell" [class.site-shell--ready]="introDone()" [style.--mouse-x.%]="mouseX()" [style.--mouse-y.%]="mouseY()">
+  <div class="bg-aurora" aria-hidden="true">
+    <span class="aurora-shape"></span>
+    <span class="aurora-shape aurora-shape--secondary"></span>
+    <span class="aurora-shape aurora-shape--tertiary"></span>
+    <span class="aurora-shape aurora-shape--quaternary"></span>
+  </div>
+
+  <app-navbar></app-navbar>
+
+  <main>
+    <app-hero></app-hero>
+    <app-services></app-services>
+    <app-about></app-about>
+    <app-projects></app-projects>
+    <app-why-choose></app-why-choose>
+    <app-contact></app-contact>
+  </main>
+
+  <app-footer></app-footer>
+</div>

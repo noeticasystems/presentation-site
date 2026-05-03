@@ -1,0 +1,54 @@
+.choose-grid {
+  margin-top: 1.8rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.choose-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  text-align: left;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.16s linear, border-color 0.2s ease;
+}
+
+.choose-card:hover {
+  border-color: rgba(188, 173, 255, 0.8);
+}
+
+.choose-icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.7rem;
+  color: #f8f4ff;
+  background: rgba(151, 135, 243, 0.26);
+  border: 1px solid rgba(248, 244, 255, 0.24);
+}
+
+.choose-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.choose-card p {
+  color: #e7ddff;
+}
+
+@media (max-width: 900px) {
+  .choose-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .choose-grid { grid-template-columns: 1fr; }
+}
