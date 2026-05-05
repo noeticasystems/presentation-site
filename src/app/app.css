@@ -19,11 +19,9 @@
 }
 
 .intro-logo {
-  font-size: clamp(5.4rem, 24vw, 16rem);
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  color: #fbf8ff;
-  text-align: center;
+  width: min(72vw, 38rem);
+  height: auto;
+  object-fit: contain;
   animation: logo-enter 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 

@@ -19,11 +19,14 @@
   letter-spacing: 0.14em;
 }
 
-.hero h1 {
-  font-size: clamp(4.5rem, 15vw, 10.5rem);
-  line-height: 0.9;
+.hero__logo {
+  width: min(88vw, 36rem);
+  height: auto;
+  display: block;
+  object-fit: contain;
   margin: 0.45rem 0 0.7rem;
-  letter-spacing: -0.055em;
+  transform: translateX(-12%);
+  transform-origin: left center;
 }
 
 .hero__tagline {
@@ -90,6 +93,10 @@
 }
 
 @media (max-width: 768px) {
+  .hero__logo {
+    transform: translateX(-6%);
+  }
+
   .hero__actions {
     flex-wrap: wrap;
   }

@@ -4,7 +4,9 @@
       <span></span><span></span><span></span>
     </button>
 
-    <a class="logo" href="#top" (click)="scrollTop($event)">Noetica</a>
+    <a class="logo" href="#top" (click)="scrollTop($event)" aria-label="Noetica home">
+      <img class="logo__image" src="assets/Noetica_Logo.png" alt="Noetica logo" />
+    </a>
 
     <ul class="nav-links" [class.nav-links--open]="isMenuOpen">
       <li><a href="#services" (click)="scrollToSection($event, 'services')">Services</a></li>
