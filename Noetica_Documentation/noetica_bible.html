@@ -1,0 +1,536 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.bible{padding:.5rem 0 3rem;font-family:var(--font-sans)}
+.top-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:1.5rem}
+.tn{padding:.7rem .3rem;text-align:center;cursor:pointer;border-right:0.5px solid var(--color-border-tertiary);transition:background .15s}
+.tn:last-child{border-right:none}
+.tn:hover{background:var(--color-background-secondary)}
+.tn.on{background:var(--color-text-primary)}
+.tn-num{font-size:11px;font-weight:500}
+.tn-label{font-size:10px;margin-top:1px;text-transform:uppercase;letter-spacing:.04em}
+.tn.on .tn-num,.tn.on .tn-label{color:var(--color-background-primary)}
+.tn:not(.on) .tn-num{color:var(--color-text-primary)}
+.tn:not(.on) .tn-label{color:var(--color-text-secondary)}
+.chapter{display:none}
+.chapter.on{display:block}
+.ch-hero{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.1rem 1.25rem;margin-bottom:1.25rem}
+.ch-eyebrow{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-tertiary);margin-bottom:4px}
+.ch-title{font-size:17px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.ch-sub{font-size:13px;color:var(--color-text-secondary);line-height:1.55}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.1rem}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1.1rem}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.9rem 1rem}
+.card-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.45rem;display:flex;align-items:center;gap:7px}
+.card-title i{font-size:16px;color:var(--color-text-tertiary)}
+.items{display:flex;flex-direction:column;gap:5px}
+.item{font-size:12px;color:var(--color-text-secondary);line-height:1.55;display:flex;gap:8px;align-items:flex-start}
+.dot{width:4px;height:4px;border-radius:50%;flex-shrink:0;margin-top:5.5px}
+.rule{background:var(--color-background-secondary);border-left:2px solid var(--color-border-secondary);padding:.6rem .9rem;font-size:12px;color:var(--color-text-secondary);line-height:1.55;margin-bottom:.9rem;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0}
+.rule strong{color:var(--color-text-primary);font-weight:500}
+.warn{border:0.5px solid #FAC775;border-radius:var(--border-radius-md);padding:.6rem .9rem;font-size:12px;line-height:1.5;margin-bottom:.9rem;background:#FAEEDA;color:#633806}
+@media(prefers-color-scheme:dark){.warn{background:#231200;border-color:#854F0B;color:#EF9F27}}
+.ok{border:0.5px solid #C0DD97;border-radius:var(--border-radius-md);padding:.6rem .9rem;font-size:12px;line-height:1.5;margin-bottom:.9rem;background:#EAF3DE;color:#27500A}
+@media(prefers-color-scheme:dark){.ok{background:#0F2206;border-color:#3B6D11;color:#97C459}}
+.sec{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-tertiary);margin:.9rem 0 .45rem}
+.week-row{display:flex;gap:0;margin-bottom:8px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.wk-label{background:var(--color-background-secondary);padding:.6rem .85rem;font-size:11px;font-weight:500;color:var(--color-text-secondary);white-space:nowrap;display:flex;align-items:center;min-width:80px;border-right:0.5px solid var(--color-border-tertiary)}
+.wk-content{padding:.6rem .9rem;font-size:12px;color:var(--color-text-secondary);line-height:1.5;flex:1}
+.wk-content strong{color:var(--color-text-primary);font-weight:500}
+.proj-row{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.85rem 1rem;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.proj-name{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.proj-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.5;margin-bottom:5px}
+.stacks{display:flex;gap:4px;flex-wrap:wrap}
+.stk{font-size:10px;padding:2px 6px;border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)}
+.badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500;white-space:nowrap;display:inline-block}
+.price-tag{font-size:13px;font-weight:500;color:var(--color-text-primary);text-align:right;white-space:nowrap}
+.price-sub{font-size:10px;color:var(--color-text-tertiary);text-align:right;margin-top:1px}
+.mrr-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:1rem}
+.mrr-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.7rem .6rem;text-align:center}
+.mrr-mo{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.mrr-val{font-size:14px;font-weight:500}
+.mrr-lbl{font-size:10px;color:var(--color-text-secondary);margin-top:3px;line-height:1.3}
+.check-row{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12.5px;color:var(--color-text-primary)}
+.check-row:last-child{border-bottom:none}
+.check-row i{font-size:16px;flex-shrink:0;margin-top:1px}
+.law-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1rem}
+.law-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.85rem 1rem}
+.law-num{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.law-title{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.law-desc{font-size:11.5px;color:var(--color-text-secondary);line-height:1.5}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem}
+.outreach-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.9rem 1rem;margin-bottom:8px}
+.oc-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:.4rem;display:flex;align-items:center;gap:7px}
+.oc-title i{font-size:16px;color:var(--color-text-tertiary)}
+.oc-body{font-size:12px;color:var(--color-text-secondary);line-height:1.55}
+.oc-example{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.5rem .75rem;font-size:11.5px;color:var(--color-text-secondary);margin-top:.5rem;line-height:1.5;font-style:italic;border-left:2px solid var(--color-border-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0}
+.month-pill{font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px;margin-left:auto;white-space:nowrap}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+<h2 class="sr-only">Noetica master business bible — the complete step by step plan from learning through scaling for two technical founders</h2>
+
+<div class="bible">
+
+<div class="top-nav">
+  <div class="tn on" onclick="go(0)"><div class="tn-num">Phase 1</div><div class="tn-label">Learn</div></div>
+  <div class="tn" onclick="go(1)"><div class="tn-num">Phase 2</div><div class="tn-label">Portfolio</div></div>
+  <div class="tn" onclick="go(2)"><div class="tn-num">Phase 3</div><div class="tn-label">First clients</div></div>
+  <div class="tn" onclick="go(3)"><div class="tn-num">Phase 4</div><div class="tn-label">Sell & grow</div></div>
+  <div class="tn" onclick="go(4)"><div class="tn-num">Phase 5</div><div class="tn-label">Scale</div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PHASE 1 ═══ -->
+<div class="chapter on" id="ch0">
+  <div class="ch-hero">
+    <div class="ch-eyebrow">Phase 1 · Months 1–2 · Still employed</div>
+    <div class="ch-title">Learn the stack. Build real things. Not tutorials.</div>
+    <div class="ch-sub">Goal: both founders can deploy a working automation and a working web app independently by end of week 8. Every learning session ends with a live URL, not notes.</div>
+  </div>
+
+  <div class="warn">The most common mistake at this stage: watching 40 hours of YouTube tutorials and feeling ready. You are not ready until you have built something broken, fixed it, and deployed it. Do that first.</div>
+
+  <div class="sec">Who learns what — divide from day one</div>
+  <div class="split">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-circuit-switchboard" aria-hidden="true"></i>Person A — automation + AI</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#378ADD"></div>n8n: webhooks, HTTP nodes, Supabase node, error handling, sub-workflows, credentials. Build 10 real flows before moving on.</div>
+        <div class="item"><div class="dot" style="background:#378ADD"></div>WhatsApp Cloud API via 360dialog. Send and receive messages programmatically. This is in 80% of your projects.</div>
+        <div class="item"><div class="dot" style="background:#378ADD"></div>Claude API via Python: system prompts, structured JSON output, function calling, streaming. Build something that processes a real document.</div>
+        <div class="item"><div class="dot" style="background:#378ADD"></div>Supabase backend: tables, RLS policies, inserting from n8n, edge functions, storage.</div>
+        <div class="item"><div class="dot" style="background:#378ADD"></div>Python basics: PDF parsing with pymupdf, HTTP requests with httpx, file handling, writing to Supabase via supabase-py.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Person B — web + frontend</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#7F77DD"></div>Angular 17+: standalone components, signals, reactive forms, routing, HTTP client, interceptors. Modern Angular only — pre-2023 tutorials are outdated.</div>
+        <div class="item"><div class="dot" style="background:#7F77DD"></div>Supabase frontend: auth flows, real-time subscriptions, RLS from client side, Supabase Storage for file uploads.</div>
+        <div class="item"><div class="dot" style="background:#7F77DD"></div>Chart.js: line, bar, doughnut charts bound to live Supabase data. Every dashboard needs this.</div>
+        <div class="item"><div class="dot" style="background:#7F77DD"></div>Deployment: Vercel for Angular, Railway for Python backends. Custom domains, environment variables, preview deployments.</div>
+        <div class="item"><div class="dot" style="background:#7F77DD"></div>Responsive CSS: every project is checked on a phone before it counts as done. Romanian SME owners use mobile 90% of the time.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">Week by week — both tracks running in parallel</div>
+
+  <div class="week-row">
+    <div class="wk-label">Week 1–2</div>
+    <div class="wk-content"><strong>Setup + first deployments.</strong> A: n8n cloud account, 5 working flows (webhook → email, webhook → Supabase, HTTP request chain, WhatsApp send). B: Angular project scaffolded, form POSTing to Supabase, deployed to Vercel with real domain. Together: shared Supabase project, first joint table design.</div>
+  </div>
+  <div class="week-row">
+    <div class="wk-label">Week 3–4</div>
+    <div class="wk-content"><strong>First real project together: appointment bot.</strong> A builds: WhatsApp → n8n → parse intent → check Supabase availability → book → confirm. B builds: Angular admin panel showing all bookings in real time from same Supabase table. End of week 4: working end-to-end demo at a live URL. This is portfolio piece #1.</div>
+  </div>
+  <div class="week-row">
+    <div class="wk-label">Week 5–6</div>
+    <div class="wk-content"><strong>Claude API integration.</strong> A builds: Python script → PDF invoice upload → Claude extracts vendor, amount, date, line items → writes structured JSON to Supabase. B builds: Angular chat widget that calls Claude API with a custom system prompt for a fictional clinic. Deploy both live. Combine them: the chat widget can trigger n8n workflows. Portfolio pieces #2 and #3.</div>
+  </div>
+  <div class="week-row">
+    <div class="wk-label">Week 7–8</div>
+    <div class="wk-content"><strong>Noetica website + lead system.</strong> B builds the full Noetica website: hero, services, live demo embeds, contact form, deployed to noetica.ro. A wires: contact form → n8n → Supabase leads table → WhatsApp alert to both founders. Both update LinkedIn as co-founders of Noetica. Post the first "build in public" update. The machine that will feed your pipeline is now live.</div>
+  </div>
+
+  <div class="rule"><strong>The Friday rule:</strong> every Friday, each person deploys one thing with a live URL. Not "I learned a lot." A URL. Broken and deployed beats perfect and local every time.</div>
+
+  <div class="sec">Tools to set up in week 1 — all free or near-free</div>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-brand-google" aria-hidden="true"></i>Business identity</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#888780"></div>noetica.ro domain — ~€10/year. Buy it today.</div>
+        <div class="item"><div class="dot" style="background:#888780"></div>Google Workspace — €6/month. Sets up name@noetica.ro email. Non-negotiable.</div>
+        <div class="item"><div class="dot" style="background:#888780"></div>LinkedIn company page + both personal profiles updated as co-founders.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-tools" aria-hidden="true"></i>Dev tools (monthly cost: ~€35)</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#888780"></div>n8n cloud starter — €20/month.</div>
+        <div class="item"><div class="dot" style="background:#888780"></div>Supabase free tier — €0 until you scale.</div>
+        <div class="item"><div class="dot" style="background:#888780"></div>360dialog WhatsApp API — €5/month sandbox, €49/month production.</div>
+        <div class="item"><div class="dot" style="background:#888780"></div>Vercel + Railway — free tiers cover everything in phase 1 and 2.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-file-description" aria-hidden="true"></i>Business foundation</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#888780"></div>Founder agreement: equity split, roles, exit clause. Use a lawyer template, ~500 lei. Do this in week 1, not after a disagreement.</div>
+        <div class="item"><div class="dot" style="background:#888780"></div>Notion workspace: one page per project, one CRM table, one workflow library. Start immediately.</div>
+        <div class="item"><div class="dot" style="background:#888780"></div>GitHub org: every project goes here with a README and live demo link.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PHASE 2 ═══ -->
+<div class="chapter" id="ch1">
+  <div class="ch-hero">
+    <div class="ch-eyebrow">Phase 2 · Months 2–3 · Still employed</div>
+    <div class="ch-title">Build the portfolio. 6 live projects. No excuses.</div>
+    <div class="ch-sub">Goal: 6 deployed projects covering automation, AI, and web. Each with a live URL, a Loom walkthrough video, and a "problem → solution → result" writeup. This is what you show instead of a CV.</div>
+  </div>
+
+  <div class="sec">The 6 portfolio projects — in this order</div>
+
+  <div class="proj-row">
+    <div>
+      <div class="proj-name">1. WhatsApp appointment bot + admin dashboard <span class="badge" style="background:#EAF3DE;color:#27500A">built in phase 1</span></div>
+      <div class="proj-desc">WhatsApp books → n8n processes → Supabase stores → Angular admin shows real-time. Simulated as a fictional "Clinica Demo" with realistic fake data. This is your #1 demo — show this at every meeting, on your website, everywhere.</div>
+      <div class="stacks"><span class="stk">n8n</span><span class="stk">WhatsApp API</span><span class="stk">Supabase</span><span class="stk">Angular</span></div>
+    </div>
+    <div><div class="price-tag">Sells for €400–800</div><div class="price-sub">+€100/mo</div></div>
+  </div>
+
+  <div class="proj-row">
+    <div>
+      <div class="proj-name">2. AI customer support chatbot <span class="badge" style="background:#EAF3DE;color:#27500A">built in phase 1</span></div>
+      <div class="proj-desc">Claude API + Angular widget. Trained on a fictional salon FAQ. Deployed live on noetica.ro — every prospect who visits your site interacts with it. When they do, they've already experienced your product before the sales call.</div>
+      <div class="stacks"><span class="stk">Claude API</span><span class="stk">Angular</span><span class="stk">n8n</span><span class="stk">Supabase</span></div>
+    </div>
+    <div><div class="price-tag">Sells for €500–1,200</div><div class="price-sub">+€120/mo</div></div>
+  </div>
+
+  <div class="proj-row">
+    <div>
+      <div class="proj-name">3. AI document processor</div>
+      <div class="proj-desc">Upload a PDF invoice → Claude extracts all fields → writes to Supabase table → Angular UI shows results + Excel export. Demo with 5 real-looking fictional invoices. Target: accountants, logistics firms. Show the before (manual, 3 minutes per invoice) and after (3 seconds).</div>
+      <div class="stacks"><span class="stk">Claude API</span><span class="stk">Python</span><span class="stk">Supabase</span><span class="stk">Angular</span></div>
+    </div>
+    <div><div class="price-tag">Sells for €500–1,200</div><div class="price-sub">+€120/mo</div></div>
+  </div>
+
+  <div class="proj-row">
+    <div>
+      <div class="proj-name">4. SME landing page — 3 niche variants</div>
+      <div class="proj-desc">Build one base Angular template then deploy 3 themed versions: medical clinic, beauty salon, professional services firm. Each has a contact form wired to n8n → WhatsApp notification. Shows you can ship fast and adapt to any industry. Three portfolio pieces for the work of one.</div>
+      <div class="stacks"><span class="stk">Angular</span><span class="stk">Supabase</span><span class="stk">n8n</span><span class="stk">Vercel</span></div>
+    </div>
+    <div><div class="price-tag">Sells for €200–500</div><div class="price-sub">+€80/mo</div></div>
+  </div>
+
+  <div class="proj-row">
+    <div>
+      <div class="proj-name">5. Business operations dashboard</div>
+      <div class="proj-desc">Angular + Supabase + Chart.js. Shows appointments by day, revenue trend, top clients, staff workload. Seeded with 3 months of realistic fake data for a fictional clinic. The most visually impressive demo — show it on a tablet. Business owners who manage everything in their head react instantly.</div>
+      <div class="stacks"><span class="stk">Angular</span><span class="stk">Supabase</span><span class="stk">Chart.js</span><span class="stk">n8n</span></div>
+    </div>
+    <div><div class="price-tag">Sells for €600–1,800</div><div class="price-sub">+€150/mo</div></div>
+  </div>
+
+  <div class="proj-row">
+    <div>
+      <div class="proj-name">6. AI proposal generator — build for Noetica first</div>
+      <div class="proj-desc">Sales rep fills a short form → Claude generates a branded proposal PDF → n8n emails it to the prospect with a 3-day follow-up scheduled. Use this for your own Noetica proposals from day 1. During sales calls, say "let me generate your proposal right now" and do it in 30 seconds. Nothing demonstrates capability like your own tools working live.</div>
+      <div class="stacks"><span class="stk">Claude API</span><span class="stk">Python</span><span class="stk">n8n</span><span class="stk">Angular</span></div>
+    </div>
+    <div><div class="price-tag">Sells for €400–900</div><div class="price-sub">+€100/mo</div></div>
+  </div>
+
+  <div class="rule"><strong>Portfolio presentation rule:</strong> every project needs four things — a live URL, a 2-minute Loom video walkthrough, a one-paragraph "problem → solution → result" writeup, and the GitHub repo. Without all four, it's not a portfolio piece. It's a draft.</div>
+
+  <div class="ok">Put the appointment bot and AI chatbot on the Noetica website as interactive demos. A visitor who books a fake appointment or chats with your bot before your sales call has already been sold to. This is your best marketing asset and it costs nothing extra to build.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PHASE 3 ═══ -->
+<div class="chapter" id="ch2">
+  <div class="ch-hero">
+    <div class="ch-eyebrow">Phase 3 · Months 3–5 · Still employed, first revenue</div>
+    <div class="ch-title">Get the first 5 clients. Do things that don't scale.</div>
+    <div class="ch-sub">Goal: 5 paying clients, 3 written testimonials with real numbers, first retainer signed. Revenue target: €500–1,000 MRR by end of month 5. This is not about efficiency — it's about proof.</div>
+  </div>
+
+  <div class="warn">Neither of you has sold anything professionally before. The instinct will be to keep building instead. Resist it. The portfolio is done enough. The first client will not come to you — you have to go to them.</div>
+
+  <div class="sec">Step 1 — build your prospect list before you send a single message</div>
+  <div class="card" style="margin-bottom:1rem">
+    <div class="card-title"><i class="ti ti-list-check" aria-hidden="true"></i>The network audit — do this together in one sitting</div>
+    <div class="items">
+      <div class="item"><div class="dot" style="background:#639922"></div>Open a Notion table with columns: Name, Business, Contact (WhatsApp/phone), Relationship (friend/family/acquaintance), Potential service needed, Status.</div>
+      <div class="item"><div class="dot" style="background:#639922"></div>Go through your phone contacts, Facebook friends, LinkedIn connections, university classmates, former colleagues, neighbors, family. Add every person who owns or manages a business, or who knows someone who does.</div>
+      <div class="item"><div class="dot" style="background:#639922"></div>Target: 50 names minimum. Most people find 80–120 when they actually do this properly. This list is your first sales pipeline.</div>
+      <div class="item"><div class="dot" style="background:#639922"></div>Also add: every business you walk past in Craiova that looks underdigitized. Google Maps search "salon Craiova," "cabinet stomatologic Craiova," "birou contabilitate Craiova." Add the ones with no website or a bad one.</div>
+    </div>
+  </div>
+
+  <div class="sec">Step 2 — outreach channels in exact priority order</div>
+
+  <div class="outreach-card">
+    <div class="oc-title"><i class="ti ti-message-circle" aria-hidden="true"></i>Channel 1: warm WhatsApp / personal message (highest conversion)<span class="month-pill" style="background:#EAF3DE;color:#27500A">start here</span></div>
+    <div class="oc-body">Message every person on your list personally. Not a broadcast. Not a copy-paste. A real message that references something specific about them or their business. Send 10 per day, 5 days a week. This is Person A's primary job in month 3.</div>
+    <div class="oc-example">"Bună [Nume], am văzut că ai salonul [X]. Am construit recent un bot WhatsApp care gestionează programările automat și reduce no-show-urile cu ~40%. Știu că sună tehnic, dar în practică e simplu de folosit. Pot să îți arăt cum funcționează în 15 minute — fără nicio obligație. Ai timp săptămâna asta?"</div>
+  </div>
+
+  <div class="outreach-card">
+    <div class="oc-title"><i class="ti ti-users" aria-hidden="true"></i>Channel 2: in-person demo (second highest conversion)<span class="month-pill" style="background:#EAF3DE;color:#27500A">start here</span></div>
+    <div class="oc-body">Go to local business events, Camera de Comert Dolj meetings, any entrepreneurship gathering in Craiova. Bring a phone with the appointment bot demo running. Showing a working WhatsApp bot in 3 minutes in person closes more deals than a week of cold messages. One event per month minimum.</div>
+  </div>
+
+  <div class="outreach-card">
+    <div class="oc-title"><i class="ti ti-brand-linkedin" aria-hidden="true"></i>Channel 3: LinkedIn posts + DMs<span class="month-pill" style="background:#E6F1FB;color:#0C447C">ongoing</span></div>
+    <div class="oc-body">Person B posts one project update per week on both personal profiles. Format: "Problem we solved → what we built → result." After posting, DM everyone who liked or commented with a personal message. Also send 5 personalized connection requests per day to SME owners in Romania.</div>
+  </div>
+
+  <div class="outreach-card">
+    <div class="oc-title"><i class="ti ti-brand-facebook" aria-hidden="true"></i>Channel 4: Facebook groups<span class="month-pill" style="background:#E6F1FB;color:#0C447C">ongoing</span></div>
+    <div class="oc-body">Join: Antreprenori Romania, IMM Romania, Saloane de Infrumusetare Romania, Medici Romania, and local Craiova business groups. Don't pitch — answer questions helpfully for 2 weeks first. Then share case studies. When someone posts a problem you've solved, answer thoroughly and DM them.</div>
+  </div>
+
+  <div class="outreach-card">
+    <div class="oc-title"><i class="ti ti-calculator" aria-hidden="true"></i>Channel 5: accountant partnerships (highest long-term ROI)<span class="month-pill" style="background:#EEEDFE;color:#3C3489">month 4+</span></div>
+    <div class="oc-body">Every accountant in Craiova has 30–100 SME clients who trust them completely. Meet 5 accountants. Offer 15% referral fee on any client they send. Explain what you do in one sentence. One good accountant partner = steady warm leads indefinitely. This is the single highest-ROI distribution channel for Romanian B2B services.</div>
+  </div>
+
+  <div class="outreach-card">
+    <div class="oc-title"><i class="ti ti-world" aria-hidden="true"></i>Channel 6: Upwork + Fiverr (international, parallel track)<span class="month-pill" style="background:#EEEDFE;color:#3C3489">month 3+</span></div>
+    <div class="oc-body">Create profiles immediately. Post Fiverr gig: "I'll build your n8n automation workflow — €150." Small, scoped, fast to deliver. The goal isn't money yet — it's reviews. 5 five-star reviews on Upwork or Fiverr unlocks access to better clients. This runs in parallel to local outreach, not instead of it.</div>
+    <div class="oc-example">Upwork profile headline: "n8n automation + Claude AI integration specialist | WhatsApp bots, document processing, workflow automation"</div>
+  </div>
+
+  <div class="sec">Step 3 — the sales conversation itself</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-phone" aria-hidden="true"></i>How to run a discovery call</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#639922"></div>First 10 minutes: ask only. "What takes the most time in your week?" "Where do you lose clients?" "What do you wish ran automatically?" Listen. Take notes.</div>
+        <div class="item"><div class="dot" style="background:#639922"></div>Next 10 minutes: show the demo that matches their problem. Don't show everything — show the one thing that solves what they just told you.</div>
+        <div class="item"><div class="dot" style="background:#639922"></div>Last 5 minutes: "Based on what you told me, I think we could build X for you. It would cost Y setup and Z per month ongoing. Want me to send you a proposal today?"</div>
+        <div class="item"><div class="dot" style="background:#639922"></div>Send the proposal within 2 hours using your AI proposal generator. Follow up in 3 days if no response. Follow up again in 7 days. Most deals close on the third contact, not the first.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-receipt" aria-hidden="true"></i>Pricing and contract rules</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#639922"></div>Clients 1–2: charge 50% of normal price in exchange for a written testimonial with specific numbers and permission to use as a case study.</div>
+        <div class="item"><div class="dot" style="background:#639922"></div>Clients 3+: full price. Use the first testimonials in every pitch from now on.</div>
+        <div class="item"><div class="dot" style="background:#639922"></div>Always 50% upfront, 50% on delivery. No exceptions. This filters serious clients from people wasting your time.</div>
+        <div class="item"><div class="dot" style="background:#639922"></div>Every project includes a monthly retainer. If a client refuses the retainer, increase the setup fee by 40%. The retainer is not optional — it is your business model.</div>
+        <div class="item"><div class="dot" style="background:#639922"></div>Never start work without a signed contract and upfront payment in your account. Not "they promised." In your account.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">Referral system — set up from client #1</div>
+  <div class="card" style="margin-bottom:1rem">
+    <div class="items">
+      <div class="item"><div class="dot" style="background:#639922"></div>30 days after going live with any client, send: "Cum merge sistemul? Dacă ești mulțumit, ai cunoștințe care ar beneficia de ceva similar? Oferim 15% din prima factură ca referral."</div>
+      <div class="item"><div class="dot" style="background:#639922"></div>Don't ask "do you know anyone?" — ask for a name. "Cine din rețeaua ta mai are un salon/cabinet/firmă de transport?"</div>
+      <div class="item"><div class="dot" style="background:#639922"></div>Track every referral source in your Notion CRM. After 10 clients, you'll see which source generates the most referrals — double down on that one.</div>
+    </div>
+  </div>
+
+  <div class="sec">When to open the SRL — three conditions must all be true</div>
+  <div class="grid3">
+    <div class="card">
+      <div class="law-num" style="color:#639922">1</div>
+      <div class="law-title">Recurring revenue exists</div>
+      <div class="law-desc">At least €500/month in confirmed retainers — not project income. Monthly recurring. Proves clients stay.</div>
+    </div>
+    <div class="card">
+      <div class="law-num" style="color:#639922">2</div>
+      <div class="law-title">A client needs an invoice</div>
+      <div class="law-desc">A real business relationship requiring a legal entity. Clearest possible signal that it's time.</div>
+    </div>
+    <div class="card">
+      <div class="law-num" style="color:#639922">3</div>
+      <div class="law-title">Accountant is ready</div>
+      <div class="law-desc">SRL-D, CAEN 6201+6209, microenterprise tax 1%. Budget €250/mo for accountant. Revolut Business for banking.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PHASE 4 ═══ -->
+<div class="chapter" id="ch3">
+  <div class="ch-hero">
+    <div class="ch-eyebrow">Phase 4 · Months 6–14 · SRL open, first real income</div>
+    <div class="ch-title">Systematize, find your niche, and go international.</div>
+    <div class="ch-sub">Goal: €3,500 MRR by month 10, first EU client by month 12, niche confirmed and all marketing pointing at it. This is where Noetica becomes a business, not a side project.</div>
+  </div>
+
+  <div class="sec">MRR progression — what's realistic with 2 people and jobs</div>
+  <div class="mrr-row">
+    <div class="mrr-card"><div class="mrr-mo">Month 3</div><div class="mrr-val" style="color:#888780">€0</div><div class="mrr-lbl">First clients, discounted</div></div>
+    <div class="mrr-card"><div class="mrr-mo">Month 5</div><div class="mrr-val" style="color:#639922">€500</div><div class="mrr-lbl">3–5 retainers</div></div>
+    <div class="mrr-card"><div class="mrr-mo">Month 7</div><div class="mrr-val" style="color:#639922">€1,500</div><div class="mrr-lbl">SRL open, 8 clients</div></div>
+    <div class="mrr-card"><div class="mrr-mo">Month 10</div><div class="mrr-val" style="color:#BA7517">€3,500</div><div class="mrr-lbl">Niche confirmed</div></div>
+    <div class="mrr-card"><div class="mrr-mo">Month 14</div><div class="mrr-val" style="color:#BA7517">€6,000</div><div class="mrr-lbl">International clients</div></div>
+    <div class="mrr-card"><div class="mrr-mo">Month 18</div><div class="mrr-val" style="color:#378ADD">€10,000</div><div class="mrr-lbl">First hire possible</div></div>
+  </div>
+
+  <div class="sec">Finding your niche — from data, not guessing</div>
+  <div class="card" style="margin-bottom:1rem">
+    <div class="card-title"><i class="ti ti-chart-pie" aria-hidden="true"></i>After 10 clients, answer these 4 questions</div>
+    <div class="items">
+      <div class="item"><div class="dot" style="background:#BA7517"></div>Which niche paid fastest and complained least? That's your easiest money.</div>
+      <div class="item"><div class="dot" style="background:#BA7517"></div>Which project had the most reusable code? That's your highest margin.</div>
+      <div class="item"><div class="dot" style="background:#BA7517"></div>Which client referred the most other clients? That's your best distribution.</div>
+      <div class="item"><div class="dot" style="background:#BA7517"></div>Which industry has the most similar businesses you could clone the solution for? That's your scale.</div>
+      <div class="item"><div class="dot" style="background:#BA7517"></div>The answer to all four is your niche. Update the website, LinkedIn, and all outreach to speak only to that industry from this point forward. Still serve others who come to you — but all proactive marketing targets one niche.</div>
+    </div>
+  </div>
+
+  <div class="sec">Internal systems — build these or stay stuck</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-building-factory" aria-hidden="true"></i>Delivery systems</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#BA7517"></div>Client onboarding checklist: domain access, credentials, kick-off call, week 1 deliverables. Under 4 hours per new client. Template it.</div>
+        <div class="item"><div class="dot" style="background:#BA7517"></div>n8n workflow library in Notion: every workflow tagged by niche, complexity, tools. This is your moat — freelancers can't compete with a library of 50 tested workflows.</div>
+        <div class="item"><div class="dot" style="background:#BA7517"></div>Monthly client report: automated n8n → query Supabase → generate PDF → email client. Shows value, justifies retainer, prevents churn. Build it once for all clients.</div>
+        <div class="item"><div class="dot" style="background:#BA7517"></div>Toggl for time tracking. After 20 projects you'll know exactly how long each service type takes. This is how you price without guessing.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-trending-up" aria-hidden="true"></i>Revenue systems</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#BA7517"></div>Upsell every Starter client to Business within 6 months. Monthly review call: show usage stats, propose the next workflow. "Botul a gestionat 47 programări luna trecută — pot adăuga și colectarea recenziilor automat."</div>
+        <div class="item"><div class="dot" style="background:#BA7517"></div>Price increases: raise rates 20% every 5 new clients. Your client #1 price is not your client #20 price. Existing clients stay on old rates; new clients pay new rates.</div>
+        <div class="item"><div class="dot" style="background:#BA7517"></div>No project without retainer. If a client refuses, add 40% to the setup fee to cover your future support time. Make the retainer the obviously better deal.</div>
+        <div class="item"><div class="dot" style="background:#BA7517"></div>Quarterly revenue review: which services take the most time for the least money? Cut or raise prices on those. Which take the least time for the most? Do more of those.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">Going international — this doubles your rates</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-plane" aria-hidden="true"></i>Target markets</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#378ADD"></div>Germany, Netherlands, Austria, Belgium. Same EU jurisdiction, GDPR already solved, 2–4x higher budgets than Romania, same SME problems.</div>
+        <div class="item"><div class="dot" style="background:#378ADD"></div>Upwork: build profile to Top Rated (requires 90%+ JSS and $1,000 earned). Start with small jobs to build reviews. EU clients on Upwork pay €40–120/hour for n8n + Claude work.</div>
+        <div class="item"><div class="dot" style="background:#378ADD"></div>LinkedIn in English: post your case studies in English too. Western EU decision-makers are active on LinkedIn in a way Romanian ones aren't yet.</div>
+        <div class="item"><div class="dot" style="background:#378ADD"></div>English version of noetica.ro: translate or build a separate landing page. Keep Romanian version for local clients.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-speakerphone" aria-hidden="true"></i>Marketing that compounds</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#378ADD"></div>SEO: 2 blog posts per month in Romanian targeting real searches. "cum automatizezi programările clinică," "chatbot WhatsApp salon." Takes 6 months to kick in. Start now.</div>
+        <div class="item"><div class="dot" style="background:#378ADD"></div>Video demos: 2–3 minute screen recordings of your automations working. Romanian voiceover. Post on LinkedIn, Facebook, YouTube. Video converts at 3–5x vs text for this service type.</div>
+        <div class="item"><div class="dot" style="background:#378ADD"></div>Email newsletter: monthly, to every contact you've collected. One automation tip, one case study, one result. Brevo free tier. Consistency over volume.</div>
+        <div class="item"><div class="dot" style="background:#378ADD"></div>Google My Business: set up Noetica profile, ask every client for a review. Free local SEO that compounds monthly.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">Weekly schedule — 2 people, jobs + Noetica</div>
+  <div class="split">
+    <div class="card">
+      <div class="card-title" style="color:#378ADD"><i class="ti ti-circuit-switchboard" aria-hidden="true"></i>Person A weekly rhythm</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#378ADD"></div>Mon–Wed evenings: deliver automation projects, build n8n flows for clients.</div>
+        <div class="item"><div class="dot" style="background:#378ADD"></div>Thursday evening: 10 personalized outreach messages (WhatsApp or LinkedIn DM). Log every contact in Notion CRM.</div>
+        <div class="item"><div class="dot" style="background:#378ADD"></div>Friday evening: follow-ups on pending proposals, sales calls if scheduled, send new proposals using AI generator.</div>
+        <div class="item"><div class="dot" style="background:#378ADD"></div>Saturday: one "build in public" LinkedIn post documenting a real project or result. One new n8n workflow added to library.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:#7F77DD"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Person B weekly rhythm</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#7F77DD"></div>Mon–Wed evenings: deliver web and dashboard projects, handle Upwork/Fiverr workflow builds.</div>
+        <div class="item"><div class="dot" style="background:#7F77DD"></div>Thursday evening: write one SEO blog post or record one demo video for noetica.ro.</div>
+        <div class="item"><div class="dot" style="background:#7F77DD"></div>Friday evening: client check-ins, send monthly reports to retainer clients, track invoices and payments.</div>
+        <div class="item"><div class="dot" style="background:#7F77DD"></div>Saturday: maintain Notion documentation, update project library, review what's working and what isn't.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PHASE 5 ═══ -->
+<div class="chapter" id="ch4">
+  <div class="ch-hero">
+    <div class="ch-eyebrow">Phase 5 · Months 15–24 · Considering leaving jobs</div>
+    <div class="ch-title">Build the asset, not just the agency.</div>
+    <div class="ch-sub">Goal: €10,000 MRR, first hire, SaaS v1 launched. At this point Noetica is a real company. The question becomes how big you want it to be, not whether it works.</div>
+  </div>
+
+  <div class="sec">The decision to leave your jobs — only when all of these are true</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-check" aria-hidden="true"></i>Financial conditions</div>
+      <div class="check-row"><i class="ti ti-circle-check" style="color:#639922" aria-hidden="true"></i>Noetica MRR covers both your salaries + 40% buffer for 3 months in a row — not just one good month.</div>
+      <div class="check-row"><i class="ti ti-circle-check" style="color:#639922" aria-hidden="true"></i>You have 3 months of personal expenses saved as emergency fund, independent of Noetica revenue.</div>
+      <div class="check-row"><i class="ti ti-circle-check" style="color:#639922" aria-hidden="true"></i>At least 60% of revenue is recurring (retainers + SaaS). Not project-dependent.</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-check" aria-hidden="true"></i>Business conditions</div>
+      <div class="check-row"><i class="ti ti-circle-check" style="color:#639922" aria-hidden="true"></i>You have a 3-month forward pipeline of confirmed or likely projects — not just hope.</div>
+      <div class="check-row"><i class="ti ti-circle-check" style="color:#639922" aria-hidden="true"></i>At least one international client paying in EUR. Proves you can access the higher-budget market.</div>
+      <div class="check-row"><i class="ti ti-circle-check" style="color:#639922" aria-hidden="true"></i>The business bottleneck is time, not demand. You're turning down work, not hunting for it.</div>
+    </div>
+  </div>
+
+  <div class="sec">The SaaS transition — from selling time to selling access</div>
+  <div class="card" style="margin-bottom:1rem">
+    <div class="card-title"><i class="ti ti-rocket" aria-hidden="true"></i>How to productize your most-built service</div>
+    <div class="items">
+      <div class="item"><div class="dot" style="background:#1D9E75"></div>By month 15 you've built the same appointment automation 15–20 times. Extract the core into a multi-tenant hosted product. Example: "Noetica Clinic" — appointment bot + dashboard + reminders — set up in 30 minutes, licensed at €99–199/month.</div>
+      <div class="item"><div class="dot" style="background:#1D9E75"></div>Tech: Angular frontend, Supabase with RLS for multi-tenancy, n8n cloud for workflows, Stripe for billing. You already know this stack — it's a different deployment model, not new code.</div>
+      <div class="item"><div class="dot" style="background:#1D9E75"></div>Services still run in parallel. SaaS is for clients who can't afford custom. Services are for clients who need customization. Each feeds the other. Service clients discover the SaaS. SaaS users who grow become service clients.</div>
+      <div class="item"><div class="dot" style="background:#1D9E75"></div>Target: 50 SaaS subscribers at €150/month = €7,500 MRR from one product, one hire to support it, 90% margin. That's the business underneath the agency.</div>
+    </div>
+  </div>
+
+  <div class="sec">What €10k MRR actually looks like in practice</div>
+  <div class="grid3">
+    <div class="card">
+      <div class="law-num" style="color:#378ADD">€3,200</div>
+      <div class="law-title">Service retainers</div>
+      <div class="law-desc">8 clients at €300–500/mo average. Your existing base, maintained with minimal new effort.</div>
+    </div>
+    <div class="card">
+      <div class="law-num" style="color:#7F77DD">€2,300</div>
+      <div class="law-title">International retainers</div>
+      <div class="law-desc">3 Upwork n8n retainer clients at ~€700/mo. Highest margin work you do — mostly maintenance once set up.</div>
+    </div>
+    <div class="card">
+      <div class="law-num" style="color:#1D9E75">€4,500</div>
+      <div class="law-title">SaaS + project work</div>
+      <div class="law-desc">30 SaaS subscribers at €150/mo + 1 MVP project/quarter at €1,500/mo equivalent. The compounding engine.</div>
+    </div>
+  </div>
+
+  <div class="sec">The non-negotiable rules — your actual bible</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title" style="color:#639922"><i class="ti ti-thumb-up" aria-hidden="true"></i>Always do these</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#639922"></div>Post a LinkedIn case study after every single delivered project. Every one. Forever.</div>
+        <div class="item"><div class="dot" style="background:#639922"></div>Ask for 2 named referrals within 30 days of going live with any client.</div>
+        <div class="item"><div class="dot" style="background:#639922"></div>50% upfront. Always. No discussion.</div>
+        <div class="item"><div class="dot" style="background:#639922"></div>Every client on a retainer. Non-negotiable from month 3 onward.</div>
+        <div class="item"><div class="dot" style="background:#639922"></div>Raise prices 20% every 5 new clients.</div>
+        <div class="item"><div class="dot" style="background:#639922"></div>Document every workflow in Notion immediately after building it.</div>
+        <div class="item"><div class="dot" style="background:#639922"></div>Keep one evening per week for learning. The stack evolves. Stay ahead of it.</div>
+        <div class="item"><div class="dot" style="background:#639922"></div>Check in with each other weekly: what's in the pipeline, what's stuck, what needs a decision.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:#A32D2D"><i class="ti ti-thumb-down" aria-hidden="true"></i>Never do these</div>
+      <div class="items">
+        <div class="item"><div class="dot" style="background:#A32D2D"></div>Take on a project beyond your current skill level just because the money is good. One failed delivery costs 3 referrals.</div>
+        <div class="item"><div class="dot" style="background:#A32D2D"></div>Work without a signed contract and upfront payment in your account.</div>
+        <div class="item"><div class="dot" style="background:#A32D2D"></div>Let both founders be heads-down building at the same time with no one doing outreach.</div>
+        <div class="item"><div class="dot" style="background:#A32D2D"></div>Run paid ads before you have a proven offer, a clear niche, and 5 real testimonials.</div>
+        <div class="item"><div class="dot" style="background:#A32D2D"></div>Mix personal and business finances. Separate accounts from day one.</div>
+        <div class="item"><div class="dot" style="background:#A32D2D"></div>Avoid the uncomfortable sales conversation because building feels easier.</div>
+        <div class="item"><div class="dot" style="background:#A32D2D"></div>Quit your jobs before the financial conditions in this plan are met.</div>
+        <div class="item"><div class="dot" style="background:#A32D2D"></div>Let a disagreement between co-founders sit unresolved for more than 48 hours.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule"><strong>The one sentence that summarizes everything:</strong> build real things, deploy them publicly, talk to 10 people per week about what you built, put everyone on a retainer, raise your prices as your proof grows, and do not stop for 24 months. That is the entire plan.</div>
+</div>
+
+</div>
+
+<script>
+function go(i){
+  document.querySelectorAll('.chapter').forEach((c,j)=>c.classList.toggle('on',j===i));
+  document.querySelectorAll('.tn').forEach((t,j)=>t.classList.toggle('on',j===i));
+}
+</script>
